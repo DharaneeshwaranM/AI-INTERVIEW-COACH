@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Resume Upload — AI Interview Coach{% endblock %}
+{% block content %}
+<div class="fade-in">
+    <h2 class="mb-1">Resume-Based Role Suggestion</h2>
+    <p class="text-secondary mb-4">Upload your resume (PDF or TXT) and we'll suggest the best-fit job role to practice for.</p>
+
+    <div class="glass-card" style="max-width: 560px;">
+        <form method="POST" action="{{ url_for('interview.resume_upload') }}" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Resume File</label>
+                <input type="file" name="resume" class="form-control" accept=".pdf,.txt" required>
+                <small class="text-secondary">Accepted formats: PDF, TXT (max 8MB)</small>
+            </div>
+            <button type="submit" class="btn btn-gradient w-100">
+                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Analyze Resume
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

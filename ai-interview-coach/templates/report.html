@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Interview Report — AI Interview Coach{% endblock %}
+{% block content %}
+<div class="fade-in">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="mb-1">Interview Report</h2>
+            <p class="text-secondary mb-0">{{ interview.role }} · {{ interview.difficulty }} · {{ interview.company }}</p>
+            <small class="text-secondary">{{ interview.completed_at[:16] if interview.completed_at else '' }}</small>
+        </div>
+        <a href="{{ url_for('interview.report_pdf', interview_id=interview.id) }}" class="btn btn-gradient">
+            <i class="fa-solid fa-file-pdf me-1"></i> Download PDF Report
+        </a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="glass-card h-100 d-flex flex-column align-items-center justify-content-center text-center">
+                <div class="score-ring mb-3" style="--score: {{ interview.overall_score }};"><span>{{ interview.overall_score }}%</span></div>
+                <span class="badge-level
+                    {% if interview.performance_level == 'Excellent' %}badge-excellent
+                    {% elif interview.performance_level == 'Good' %}badge-good
+                    {% elif interview.performance_level == 'Average' %}badge-average
+                    {% else %}badge-needs{% endif %}">{{ interview.performance_level }}</span>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="glass-card h-100">
+                <h6 class="mb-3">Average Metric Breakdown</h6>
+                {% set avg_grammar = (answers | sum(attribute='grammar_score') / answers|length) | round(1) if answers else 0 %}
+                {% set avg_keyword = (answers | sum(attribute='keyword_score') / answers|length) | round(1) if answers else 0 %}
+                {% set avg_similarity = (answers | sum(attribute='similarity_score') / answers|length) | round(1) if answers else 0 %}
+                {% set avg_completeness = (answers | sum(attribute='completeness_score') / answers|length) | round(1) if answers else 0 %}
+
+                {% for label, value in [('Grammar', avg_grammar), ('Keyword Match', avg_keyword), ('Semantic Similarity', avg_similarity), ('Completeness', avg_completeness)] %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1"><small>{{ label }}</small><small class="fw-bold">{{ value }}%</small></div>
+                    <div class="progress"><div class="progress-bar" style="width: {{ value }}%;"></div></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mb-3">Question-wise Evaluation</h5>
+    <div class="accordion" id="qAccordion">
+        {% for a in answers %}
+        <div class="glass-card mb-3">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                <h6 class="mb-0">Q{{ loop.index }}. {{ a.q_text }}</h6>
+                <span class="badge-level badge-good">{{ a.overall_score }}%</span>
+            </div>
+            <p class="text-secondary mb-2"><strong>Your Answer:</strong> {{ a.user_answer or "No answer submitted." }}</p>
+
+            <div class="row g-2 mb-2">
+                <div class="col-6 col-md-3"><small class="text-secondary">Grammar</small><br><strong>{{ a.grammar_score }}%</strong></div>
+                <div class="col-6 col-md-3"><small class="text-secondary">Keywords</small><br><strong>{{ a.keyword_score }}%</strong></div>
+                <div class="col-6 col-md-3"><small class="text-secondary">Similarity</small><br><strong>{{ a.similarity_score }}%</strong></div>
+                <div class="col-6 col-md-3"><small class="text-secondary">Completeness</small><br><strong>{{ a.completeness_score }}%</strong></div>
+            </div>
+
+            {% if a.strengths %}<p class="mb-1"><strong class="text-success">Strengths:</strong> <span class="text-secondary">{{ a.strengths.replace(' | ', '; ') }}</span></p>{% endif %}
+            {% if a.weaknesses %}<p class="mb-1"><strong class="text-danger">Weaknesses:</strong> <span class="text-secondary">{{ a.weaknesses.replace(' | ', '; ') }}</span></p>{% endif %}
+            {% if a.suggestions %}<p class="mb-1"><strong class="hero-gradient-text">Suggestions:</strong> <span class="text-secondary">{{ a.suggestions.replace(' | ', '; ') }}</span></p>{% endif %}
+            {% if a.missing_keywords %}<p class="mb-0"><strong>Missing Keywords:</strong> <span class="text-secondary">{{ a.missing_keywords }}</span></p>{% endif %}
+            <details class="mt-2">
+                <summary class="text-secondary" style="cursor:pointer;">View ideal answer</summary>
+                <p class="text-secondary mt-2 mb-0">{{ a.ideal_answer }}</p>
+            </details>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('interview.setup') }}" class="btn btn-gradient">Practice Again</a>
+        <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-outline-glass">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Manage Questions — Admin{% endblock %}
+{% block content %}
+<div class="fade-in">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+            <h2 class="mb-1">Manage Questions</h2>
+            <p class="text-secondary mb-0">Question bank: {{ questions | length }} showing</p>
+        </div>
+        <button class="btn btn-gradient" data-bs-toggle="modal" data-bs-target="#addModal">
+            <i class="fa-solid fa-plus me-1"></i> Add Question
+        </button>
+    </div>
+
+    <div class="glass-card mb-4">
+        <form method="GET" class="d-flex gap-2 flex-wrap">
+            <select name="role" class="form-select" style="max-width: 260px;" onchange="this.form.submit()">
+                <option value="">All Roles</option>
+                {% for r in roles %}
+                    <option value="{{ r }}" {% if role_filter == r %}selected{% endif %}>{{ r }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    <div class="glass-card">
+        <div class="table-responsive">
+            <table class="table table-glass align-middle">
+                <thead><tr><th>Role</th><th>Difficulty</th><th>Question</th><th>Company</th><th></th></tr></thead>
+                <tbody>
+                {% for q in questions %}
+                    <tr>
+                        <td>{{ q.role }}</td>
+                        <td>{{ q.difficulty }}</td>
+                        <td style="max-width: 380px;">{{ q.question[:90] }}{% if q.question|length > 90 %}...{% endif %}</td>
+                        <td>{{ q.company }}</td>
+                        <td class="d-flex gap-1">
+                            <button class="btn btn-sm btn-outline-glass" data-bs-toggle="modal" data-bs-target="#editModal{{ q.id }}"><i class="fa-solid fa-pen"></i></button>
+                            <form method="POST" action="{{ url_for('admin.delete_question', question_id=q.id) }}" onsubmit="return confirm('Delete this question?');">
+                                <button type="submit" class="btn btn-sm btn-outline-glass text-danger"><i class="fa-solid fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <!-- Edit Modal -->
+                    <div class="modal fade" id="editModal{{ q.id }}" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content" style="background: var(--bg-card-solid); color: var(--text-primary);">
+                                <form method="POST" action="{{ url_for('admin.edit_question', question_id=q.id) }}">
+                                    <div class="modal-header" style="border-color: var(--border-color);">
+                                        <h5 class="modal-title">Edit Question #{{ q.id }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Role</label>
+                                                <select name="role" class="form-select">
+                                                    {% for r in roles %}<option value="{{ r }}" {% if q.role == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Difficulty</label>
+                                                <select name="difficulty" class="form-select">
+                                                    {% for d in difficulties %}<option value="{{ d }}" {% if q.difficulty == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">Company</label>
+                                                <select name="company" class="form-select">
+                                                    <option value="General" {% if q.company == 'General' %}selected{% endif %}>General</option>
+                                                    {% for c in companies %}<option value="{{ c }}" {% if q.company == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+                                                </select>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Question</label>
+                                                <textarea name="question" class="form-control" style="min-height:80px;">{{ q.question }}</textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Ideal Answer</label>
+                                                <textarea name="ideal_answer" class="form-control" style="min-height:120px;">{{ q.ideal_answer }}</textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">Keywords (comma separated)</label>
+                                                <input type="text" name="keywords" class="form-control" value="{{ q.keywords }}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer" style="border-color: var(--border-color);">
+                                        <button type="submit" class="btn btn-gradient">Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="background: var(--bg-card-solid); color: var(--text-primary);">
+            <form method="POST" action="{{ url_for('admin.add_question') }}">
+                <div class="modal-header" style="border-color: var(--border-color);">
+                    <h5 class="modal-title">Add New Question</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Role</label>
+                            <select name="role" class="form-select">
+                                {% for r in roles %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Difficulty</label>
+                            <select name="difficulty" class="form-select">
+                                {% for d in difficulties %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Company</label>
+                            <select name="company" class="form-select">
+                                <option value="General" selected>General</option>
+                                {% for c in companies %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Question</label>
+                            <textarea name="question" class="form-control" style="min-height:80px;" required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Ideal Answer</label>
+                            <textarea name="ideal_answer" class="form-control" style="min-height:120px;" required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Keywords (comma separated)</label>
+                            <input type="text" name="keywords" class="form-control" placeholder="e.g. inheritance,polymorphism,encapsulation" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-color: var(--border-color);">
+                    <button type="submit" class="btn btn-gradient">Add Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

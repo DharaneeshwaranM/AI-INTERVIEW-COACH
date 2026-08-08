@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Interview Results — Admin{% endblock %}
+{% block content %}
+<div class="fade-in">
+    <h2 class="mb-1">All Interview Results</h2>
+    <p class="text-secondary mb-4">Every completed interview across the platform.</p>
+
+    <div class="glass-card">
+        {% if results %}
+        <div class="table-responsive">
+            <table class="table table-glass align-middle">
+                <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Difficulty</th><th>Score</th><th>Level</th><th>Date</th></tr></thead>
+                <tbody>
+                {% for r in results %}
+                    <tr>
+                        <td>{{ r.full_name }}</td>
+                        <td>{{ r.email }}</td>
+                        <td>{{ r.role }}</td>
+                        <td>{{ r.difficulty }}</td>
+                        <td class="fw-bold">{{ r.overall_score }}%</td>
+                        <td>
+                            <span class="badge-level
+                                {% if r.performance_level == 'Excellent' %}badge-excellent
+                                {% elif r.performance_level == 'Good' %}badge-good
+                                {% elif r.performance_level == 'Average' %}badge-average
+                                {% else %}badge-needs{% endif %}">{{ r.performance_level }}</span>
+                        </td>
+                        <td class="text-secondary">{{ r.completed_at[:10] if r.completed_at else '' }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-secondary text-center py-4 mb-0">No interview results yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

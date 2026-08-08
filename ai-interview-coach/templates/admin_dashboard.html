@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — AI Interview Coach{% endblock %}
+{% block content %}
+<div class="fade-in">
+    <h2 class="mb-1">Admin Dashboard</h2>
+    <p class="text-secondary mb-4">Platform-wide analytics and activity overview.</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="stat-card"><div class="stat-value">{{ total_users }}</div><div class="stat-label">Total Users</div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card"><div class="stat-value">{{ total_questions }}</div><div class="stat-label">Questions in Bank</div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card"><div class="stat-value">{{ total_interviews }}</div><div class="stat-label">Interviews Completed</div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card"><div class="stat-value">{{ avg_score }}%</div><div class="stat-label">Platform Avg Score</div></div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+            <div class="glass-card h-100">
+                <h6 class="mb-3">Interviews by Role</h6>
+                {% if role_counts %}
+                <canvas id="roleCountChart" height="180"></canvas>
+                {% else %}
+                <p class="text-secondary mb-0">No interview data yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="glass-card h-100">
+                <h6 class="mb-3">Recent Completed Interviews</h6>
+                {% if recent_interviews %}
+                <div class="table-responsive">
+                    <table class="table table-glass align-middle">
+                        <thead><tr><th>User</th><th>Role</th><th>Score</th><th>Date</th></tr></thead>
+                        <tbody>
+                        {% for i in recent_interviews %}
+                            <tr>
+                                <td>{{ i.full_name }}</td>
+                                <td>{{ i.role }}</td>
+                                <td class="fw-bold">{{ i.overall_score }}%</td>
+                                <td class="text-secondary">{{ i.completed_at[:10] if i.completed_at else '' }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-secondary mb-0">No interviews completed yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+{% if role_counts %}
+new Chart(document.getElementById('roleCountChart'), {
+    type: 'doughnut',
+    data: {
+        labels: {{ role_counts | map(attribute='role') | list | tojson }},
+        datasets: [{
+            data: {{ role_counts | map(attribute='c') | list | tojson }},
+            backgroundColor: ['#6366f1','#8b5cf6','#06b6d4','#22c55e','#f59e0b','#ef4444','#ec4899']
+        }]
+    },
+    options: { plugins: { legend: { position: 'bottom', labels: { color: '#a1a5c2' } } } }
+});
+{% endif %}
+</script>
+{% endblock %}

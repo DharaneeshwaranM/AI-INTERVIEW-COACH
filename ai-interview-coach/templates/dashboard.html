@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AI Interview Coach{% endblock %}
+{% block content %}
+
+<div class="mb-4 fade-in">
+    <h2>Welcome back, {{ user.full_name.split(' ')[0] }} 👋</h2>
+    <p class="text-secondary">Here's how your interview preparation is going.</p>
+</div>
+
+{% if in_progress %}
+<div class="glass-card mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3 fade-in">
+    <div>
+        <h6 class="mb-1"><i class="fa-solid fa-hourglass-half hero-gradient-text"></i> You have an interview in progress</h6>
+        <p class="text-secondary mb-0">{{ in_progress.role }} · {{ in_progress.difficulty }} · Continue where you left off.</p>
+    </div>
+    <a href="{{ url_for('interview.question', interview_id=in_progress.id, q_num=1) }}" class="btn btn-gradient">Resume Interview</a>
+</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="stat-card fade-in">
+            <div class="stat-value">{{ total_interviews }}</div>
+            <div class="stat-label">Interviews Taken</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card fade-in">
+            <div class="stat-value">{{ avg_score }}%</div>
+            <div class="stat-label">Average Score</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card fade-in">
+            <div class="stat-value">{{ best_score }}%</div>
+            <div class="stat-label">Best Score</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card fade-in">
+            <div class="stat-value">🔥 {{ user.streak_count }}</div>
+            <div class="stat-label">Day Streak</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="glass-card h-100 fade-in">
+            <h6 class="mb-3">Score Trend</h6>
+            {% if trend_scores %}
+            <canvas id="trendChart" height="120"></canvas>
+            {% else %}
+            <p class="text-secondary">Complete an interview to see your score trend here.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="glass-card h-100 fade-in">
+            <h6 class="mb-3">Performance by Role</h6>
+            {% if role_perf_avg %}
+            <canvas id="roleChart" height="120"></canvas>
+            {% else %}
+            <p class="text-secondary">No role-wise data yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="glass-card fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="mb-0">Recent Interviews</h6>
+        <a href="{{ url_for('interview.history') }}" class="text-secondary small">View all <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    {% if recent %}
+    <div class="table-responsive">
+        <table class="table table-glass align-middle">
+            <thead><tr><th>Role</th><th>Difficulty</th><th>Company</th><th>Score</th><th>Level</th><th>Date</th><th></th></tr></thead>
+            <tbody>
+            {% for i in recent %}
+                <tr>
+                    <td>{{ i.role }}</td>
+                    <td>{{ i.difficulty }}</td>
+                    <td>{{ i.company }}</td>
+                    <td class="fw-bold">{{ i.overall_score }}%</td>
+                    <td>
+                        <span class="badge-level
+                            {% if i.performance_level == 'Excellent' %}badge-excellent
+                            {% elif i.performance_level == 'Good' %}badge-good
+                            {% elif i.performance_level == 'Average' %}badge-average
+                            {% else %}badge-needs{% endif %}">{{ i.performance_level }}</span>
+                    </td>
+                    <td class="text-secondary">{{ i.completed_at[:10] if i.completed_at else '' }}</td>
+                    <td><a href="{{ url_for('interview.report', interview_id=i.id) }}" class="btn btn-sm btn-outline-glass">View</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-4">
+        <p class="text-secondary mb-3">You haven't taken any interviews yet.</p>
+        <a href="{{ url_for('interview.setup') }}" class="btn btn-gradient">Start Your First Interview</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+{% if trend_scores %}
+new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+        labels: {{ trend_labels | tojson }},
+        datasets: [{
+            label: 'Overall Score',
+            data: {{ trend_scores | tojson }},
+            borderColor: '#8b5cf6',
+            backgroundColor: 'rgba(139,92,246,0.15)',
+            fill: true,
+            tension: 0.35,
+            pointBackgroundColor: '#6366f1'
+        }]
+    },
+    options: {
+        scales: { y: { beginAtZero: true, max: 100, ticks: { color: '#a1a5c2' } }, x: { ticks: { color: '#a1a5c2' } } },
+        plugins: { legend: { display: false } }
+    }
+});
+{% endif %}
+
+{% if role_perf_avg %}
+new Chart(document.getElementById('roleChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ role_perf_avg.keys() | list | tojson }},
+        datasets: [{
+            label: 'Avg Score',
+            data: {{ role_perf_avg.values() | list | tojson }},
+            backgroundColor: '#06b6d4'
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        scales: { x: { beginAtZero: true, max: 100, ticks: { color: '#a1a5c2' } }, y: { ticks: { color: '#a1a5c2' } } },
+        plugins: { legend: { display: false } }
+    }
+});
+{% endif %}
+</script>
+{% endblock %}

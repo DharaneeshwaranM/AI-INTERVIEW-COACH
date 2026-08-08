@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — AI Interview Coach{% endblock %}
+{% block content %}
+<div class="fade-in">
+    <h2 class="mb-1"><i class="fa-solid fa-trophy hero-gradient-text"></i> Leaderboard</h2>
+    <p class="text-secondary mb-4">Top performers ranked by average interview score.</p>
+
+    <div class="glass-card">
+        {% if rows %}
+        <div class="table-responsive">
+            <table class="table table-glass align-middle">
+                <thead><tr><th>#</th><th>Name</th><th>Interviews</th><th>Avg Score</th><th>Best Score</th><th>Streak</th></tr></thead>
+                <tbody>
+                {% for r in rows %}
+                    <tr>
+                        <td>
+                            {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}{{ loop.index }}{% endif %}
+                        </td>
+                        <td>{{ r.full_name }}</td>
+                        <td>{{ r.total }}</td>
+                        <td class="fw-bold">{{ r.avg_score | round(1) }}%</td>
+                        <td>{{ r.best_score | round(1) }}%</td>
+                        <td>🔥 {{ r.streak_count }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-secondary text-center py-4 mb-0">No completed interviews yet. Be the first to top the leaderboard!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

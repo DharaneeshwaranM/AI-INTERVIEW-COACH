@@ -1,0 +1,350 @@
+:root {
+    --bg-primary: #0f1120;
+    --bg-secondary: #171a2e;
+    --bg-card: rgba(255, 255, 255, 0.06);
+    --bg-card-solid: #1c1f38;
+    --text-primary: #f4f5fb;
+    --text-secondary: #a1a5c2;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --accent-1: #6366f1;
+    --accent-2: #8b5cf6;
+    --accent-3: #06b6d4;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --gradient-main: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+    --gradient-card: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.10) 100%);
+    --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.35);
+    --radius: 16px;
+}
+
+body.light-mode {
+    --bg-primary: #f5f6fb;
+    --bg-secondary: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.7);
+    --bg-card-solid: #ffffff;
+    --text-primary: #1a1b2e;
+    --text-secondary: #5c5f77;
+    --border-color: rgba(20, 20, 40, 0.08);
+    --shadow-soft: 0 8px 30px rgba(20, 20, 60, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Layout ---------- */
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 250px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    padding: 1.5rem 1rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+    transition: background 0.3s ease;
+}
+
+.sidebar .brand {
+    font-weight: 800;
+    font-size: 1.25rem;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+    display: block;
+}
+
+.sidebar .nav-link {
+    color: var(--text-secondary);
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.2s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: var(--gradient-card);
+    color: var(--text-primary);
+}
+
+.main-content {
+    flex: 1;
+    padding: 1.75rem 2rem 3rem;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* ---------- Glass Cards ---------- */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    padding: 1.5rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+}
+
+.stat-card {
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.stat-card .stat-label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Buttons ---------- */
+.btn-gradient {
+    background: var(--gradient-main);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.4);
+    color: white;
+}
+
+.btn-outline-glass {
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-primary);
+    border-radius: 10px;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-glass:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+/* ---------- Forms ---------- */
+.form-control, .form-select {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.form-label { color: var(--text-secondary); font-weight: 500; font-size: 0.9rem; }
+
+textarea.form-control { min-height: 160px; resize: vertical; }
+
+/* ---------- Progress ---------- */
+.progress { background: var(--bg-secondary); border-radius: 20px; height: 10px; }
+.progress-bar { background: var(--gradient-main); }
+
+.score-ring {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: conic-gradient(var(--accent-1) calc(var(--score) * 1%), var(--bg-secondary) 0);
+    position: relative;
+}
+
+.score-ring::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--bg-card-solid);
+}
+
+.score-ring span { position: relative; z-index: 2; }
+
+/* ---------- Badges ---------- */
+.badge-level {
+    padding: 0.35rem 0.9rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+.badge-excellent { background: rgba(34,197,94,0.18); color: #22c55e; }
+.badge-good { background: rgba(99,102,241,0.18); color: #818cf8; }
+.badge-average { background: rgba(245,158,11,0.18); color: #f59e0b; }
+.badge-needs { background: rgba(239,68,68,0.18); color: #f87171; }
+
+.achievement-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0.25rem;
+}
+
+/* ---------- Landing Page ---------- */
+.hero-section {
+    padding: 6rem 1rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.hero-gradient-text {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.feature-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--gradient-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 0.85rem;
+}
+
+/* ---------- Question Card ---------- */
+.timer-badge {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+}
+
+.timer-badge.timer-warning { color: var(--danger); border-color: var(--danger); }
+
+/* ---------- Misc ---------- */
+.fade-in { animation: fadeIn 0.5s ease; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+.avatar-sm {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.avatar-lg {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent-1);
+}
+
+table.table-glass {
+    background: transparent;
+    color: var(--text-primary);
+}
+table.table-glass th {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+}
+table.table-glass td {
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+@media (max-width: 900px) {
+    .sidebar { position: fixed; left: -260px; z-index: 1050; transition: left 0.3s ease; }
+    .sidebar.open { left: 0; }
+    .main-content { padding: 1.25rem; }
+    .hero-title { font-size: 2.1rem; }
+}

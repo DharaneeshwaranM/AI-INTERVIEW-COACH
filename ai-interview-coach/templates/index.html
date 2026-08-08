@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}AI Interview Coach — Ace Your Next Interview{% endblock %}
+{% block guest_content %}
+<div class="container">
+    <nav class="d-flex justify-content-between align-items-center py-2">
+        <a href="{{ url_for('main.index') }}" class="brand" style="font-weight:800; font-size:1.3rem; background:var(--gradient-main); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+            <i class="fa-solid fa-comments"></i> InterviewCoach.ai
+        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-glass">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-gradient">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <span class="badge-level badge-good mb-3 d-inline-block">🚀 AI-Powered Interview Preparation</span>
+        <h1 class="hero-title mb-3">Master Your Next <span class="hero-gradient-text">Technical Interview</span></h1>
+        <p class="text-secondary fs-5 mb-4 mx-auto" style="max-width:640px;">
+            Practice realistic mock interviews across 7 job roles, get instant AI-driven feedback on
+            grammar, keywords, and answer quality, and walk in fully prepared.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-gradient btn-lg px-4">Start Practicing Free <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-glass btn-lg px-4">I already have an account</a>
+        </div>
+    </section>
+
+    <section class="row g-4 my-4">
+        <div class="col-md-4">
+            <div class="glass-card h-100 fade-in">
+                <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                <h5>AI-Powered Evaluation</h5>
+                <p class="text-secondary mb-0">Get scored on grammar, keyword coverage, semantic similarity, and completeness — instantly, for every answer.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card h-100 fade-in">
+                <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h5>7 Job Roles, 3 Difficulty Levels</h5>
+                <p class="text-secondary mb-0">From Software Engineer to AI/ML Engineer, practice questions tailored to the role and difficulty you choose.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card h-100 fade-in">
+                <div class="feature-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                <h5>Downloadable Reports</h5>
+                <p class="text-secondary mb-0">Every interview generates a detailed, downloadable PDF report with question-wise scores and suggestions.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card h-100 fade-in">
+                <div class="feature-icon"><i class="fa-solid fa-fire"></i></div>
+                <h5>Streaks & Achievements</h5>
+                <p class="text-secondary mb-0">Build a daily practice streak, unlock badges, and climb the leaderboard as you improve.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card h-100 fade-in">
+                <div class="feature-icon"><i class="fa-solid fa-file-arrow-up"></i></div>
+                <h5>Resume-Based Suggestions</h5>
+                <p class="text-secondary mb-0">Upload your resume and get a recommended job role to practice for, based on your skills.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card h-100 fade-in">
+                <div class="feature-icon"><i class="fa-solid fa-building"></i></div>
+                <h5>Company-Specific Mode</h5>
+                <p class="text-secondary mb-0">Tailor your practice session with a company focus — Google, Microsoft, Amazon, and more.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="text-center my-5 py-4">
+        <h3 class="mb-2">Ready to walk in with confidence?</h3>
+        <p class="text-secondary mb-4">Create a free account and start your first mock interview in under a minute.</p>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-gradient btn-lg px-5">Create Free Account</a>
+    </section>
+
+    <footer class="text-center text-secondary py-4 border-top" style="border-color: var(--border-color) !important;">
+        <small>&copy; 2026 AI Interview Coach. Built for students, by learners.</small>
+    </footer>
+</div>
+{% endblock %}

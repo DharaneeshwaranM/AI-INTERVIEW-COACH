@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}New Interview — AI Interview Coach{% endblock %}
+{% block content %}
+<div class="fade-in">
+    <h2 class="mb-1">Start a Mock Interview</h2>
+    <p class="text-secondary mb-4">Choose your job role, difficulty level, and optional company focus.</p>
+
+    {% if suggested_role %}
+    <div class="alert alert-success">Based on your resume, we've pre-selected <strong>{{ suggested_role }}</strong> for you below.</div>
+    {% endif %}
+
+    <div class="glass-card" style="max-width: 640px;">
+        <form method="POST" action="{{ url_for('interview.start') }}">
+            <div class="mb-3">
+                <label class="form-label">Job Role</label>
+                <select name="role" class="form-select" required>
+                    <option value="" disabled {% if not suggested_role %}selected{% endif %}>Select a job role</option>
+                    {% for role in roles %}
+                        <option value="{{ role }}" {% if suggested_role == role %}selected{% endif %}>{{ role }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Difficulty Level</label>
+                <select name="difficulty" class="form-select" required>
+                    {% for d in difficulties %}
+                        <option value="{{ d }}">{{ d }}</option>
+                    {% endfor %}
+                    <option value="Mixed">Mixed (all levels)</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Company Focus (optional)</label>
+                <select name="company" class="form-select">
+                    <option value="General" selected>General / Any Company</option>
+                    {% for c in companies %}
+                        <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+                <small class="text-secondary">Frames your session's context — questions still draw from the general bank tailored to your role.</small>
+            </div>
+            <div class="glass-card mb-3" style="background: var(--gradient-card);">
+                <small class="text-secondary">
+                    <i class="fa-solid fa-circle-info hero-gradient-text"></i>
+                    Your interview will contain up to 10 questions. Each question has a 2-minute timer.
+                    You'll receive instant AI feedback after completing all questions.
+                </small>
+            </div>
+            <button type="submit" class="btn btn-gradient w-100">Start Interview <i class="fa-solid fa-arrow-right ms-1"></i></button>
+        </form>
+    </div>
+</div>
+{% endblock %}
